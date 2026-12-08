@@ -1,0 +1,39 @@
+# 기획 문서·에이전트 지침 (학교 제출 대상 아님, 팀원끼리 별도 공유)
+docs/
+.claude/
+
+# 환경 변수 / 비밀값
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+
+# Docker / 로컬 데이터
+infra/data/
+*.log
+
+# 에디터 / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
