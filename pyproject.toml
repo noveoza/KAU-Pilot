@@ -1,0 +1,40 @@
+[project]
+name = "kau-pilot"
+version = "0.1.0"
+description = "KAU PILOT, powered by KAU COMPASS"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.165.2",
+    "pydantic>=2.14.4",
+    "uvicorn>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "jsonschema>=4.26.0",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "rfc3339-validator>=0.1.4",
+    "rfc3986-validator>=0.1.1",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+# 배포 가능한 패키지가 아니라 backend/ 아래 코드를 직접 실행하는 프로젝트
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["backend", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend", "evals", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "backend"
+explicit_package_bases = true
+strict = true
