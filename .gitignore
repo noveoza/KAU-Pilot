@@ -6,6 +6,11 @@ docs/
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+
+# 평가 holdout은 저장소 밖 별도 비공개 저장소에만 둔다 (실수로 복사해도 추적되지 않게)
+evals/holdout/
 
 # Python
 __pycache__/
@@ -16,15 +21,19 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
+coverage/
 dist/
 build/
 
 # Node / Next.js
 node_modules/
+.pnpm-store/
 .next/
 out/
 *.tsbuildinfo
+next-env.d.ts
 npm-debug.log*
 pnpm-debug.log*
 
