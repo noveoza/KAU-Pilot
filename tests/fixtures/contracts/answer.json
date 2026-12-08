@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.1",
+  "trace_id": "00000000-0000-4000-8000-000000000004",
+  "snapshot_id": "00000000-0000-4000-8000-000000000010",
+  "as_of": "2026-12-08T06:00:00Z",
+  "status": "answered",
+  "message": "휴학생 가능 여부를 확인할 수 없는 1건은 따로 표시했습니다.",
+  "scope": {
+    "sources": [
+      "synthetic"
+    ],
+    "data_as_of": "2026-12-08T05:45:00Z",
+    "counts": {
+      "total_candidates": 4,
+      "included": 1,
+      "excluded_closed": 1,
+      "excluded_ineligible": 1,
+      "unknown": 1
+    }
+  },
+  "claims": [
+    {
+      "text": "합성 공모전 A는 휴학생도 신청할 수 있습니다.",
+      "evidence_ids": [
+        "00000000-0000-4000-8000-000000000003"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "document_id": "00000000-0000-4000-8000-000000000001",
+      "title": "합성 공모전 A (실제 공지 아님)",
+      "url": "https://example.invalid/notice/fixture-1",
+      "application_status": "open",
+      "eligibility": "eligible",
+      "deadline_at": "2026-12-20T15:00:00Z",
+      "evidence_ids": [
+        "00000000-0000-4000-8000-000000000003"
+      ]
+    },
+    {
+      "document_id": "00000000-0000-4000-8000-000000000005",
+      "title": "합성 공모전 C (실제 공지 아님)",
+      "url": "https://example.invalid/notice/fixture-3",
+      "application_status": "open",
+      "eligibility": "unknown",
+      "deadline_at": null,
+      "evidence_ids": [
+        "00000000-0000-4000-8000-000000000006"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "evidence_id": "00000000-0000-4000-8000-000000000003",
+      "document_id": "00000000-0000-4000-8000-000000000001",
+      "revision_id": "00000000-0000-4000-8000-000000000002",
+      "title": "합성 공모전 A (실제 공지 아님)",
+      "url": "https://example.invalid/notice/fixture-1",
+      "excerpt": "대상: 학부 재학생 및 휴학생.",
+      "locator": {
+        "kind": "body",
+        "section": "대상",
+        "page": null,
+        "attachment_url": null
+      }
+    },
+    {
+      "evidence_id": "00000000-0000-4000-8000-000000000006",
+      "document_id": "00000000-0000-4000-8000-000000000005",
+      "revision_id": "00000000-0000-4000-8000-000000000007",
+      "title": "합성 공모전 C (실제 공지 아님)",
+      "url": "https://example.invalid/notice/fixture-3",
+      "excerpt": "합성 공모전 C 접수 중. 세부 자격은 추후 안내.",
+      "locator": {
+        "kind": "body",
+        "section": null,
+        "page": null,
+        "attachment_url": null
+      }
+    }
+  ],
+  "related": []
+}

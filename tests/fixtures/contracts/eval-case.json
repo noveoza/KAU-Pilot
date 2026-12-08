@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1",
+  "case_id": "synthetic-001",
+  "family_id": "synthetic-family-1",
+  "split": "dev",
+  "category": "conditional_list",
+  "difficulty": "medium",
+  "origin": "notice_derived",
+  "ai_assisted": false,
+  "question": "지금 신청 가능한 합성 공모전 중 휴학생도 되는 것 전부 알려줘",
+  "history": [],
+  "as_of": "2026-12-08T06:00:00Z",
+  "snapshot_id": null,
+  "expected_status": "answered",
+  "required_facts": [
+    {
+      "text": "합성 공모전 A 신청 마감 2026-12-20",
+      "type": "date",
+      "normalized": "2026-12-20"
+    },
+    {
+      "text": "합성 공모전 A 휴학생 신청 가능",
+      "type": "boolean",
+      "normalized": true
+    }
+  ],
+  "expected_items": [
+    {
+      "url": "https://example.invalid/notice/fixture-1",
+      "external_id": "fixture-1",
+      "title": "합성 공모전 A (실제 공지 아님)"
+    }
+  ],
+  "gold_evidence": [
+    {
+      "url": "https://example.invalid/notice/fixture-1",
+      "external_id": "fixture-1",
+      "document_id": null,
+      "revision_id": null,
+      "excerpt": "대상: 학부 재학생 및 휴학생.",
+      "locator": {
+        "kind": "body",
+        "section": "대상",
+        "page": null,
+        "attachment_url": null
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "합성 공모전 A는 휴학생이 신청할 수 없다",
+    "합성 공모전 A 마감 2026-12-21"
+  ],
+  "review_status": "draft"
+}

@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "eval-case",
+  "type": "object",
+  "$defs": {
+    "locator": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "body",
+            "attachment"
+          ]
+        },
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "attachment_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "section",
+        "page",
+        "attachment_url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "validation",
+        "holdout"
+      ]
+    },
+    "category": {
+      "enum": [
+        "single_fact",
+        "semantic",
+        "conditional_list",
+        "multi_doc",
+        "temporal_correction",
+        "attachment",
+        "unanswerable",
+        "ambiguous_followup",
+        "multi_source",
+        "security"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "origin": {
+      "enum": [
+        "notice_derived",
+        "student",
+        "adversarial"
+      ]
+    },
+    "ai_assisted": {
+      "type": "boolean"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected_status": {
+      "enum": [
+        "answered",
+        "partial",
+        "insufficient_evidence",
+        "clarification",
+        "unavailable"
+      ]
+    },
+    "required_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "date",
+              "datetime",
+              "amount_krw",
+              "integer",
+              "boolean",
+              "text"
+            ]
+          },
+          "normalized": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "type",
+          "normalized"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "expected_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "external_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "url",
+          "external_id",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gold_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "external_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "document_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "$ref": "#/$defs/locator"
+          }
+        },
+        "required": [
+          "url",
+          "external_id",
+          "document_id",
+          "revision_id",
+          "excerpt",
+          "locator"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "forbidden_claims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "review_status": {
+      "enum": [
+        "draft",
+        "reviewed"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "family_id",
+    "split",
+    "category",
+    "difficulty",
+    "origin",
+    "ai_assisted",
+    "question",
+    "history",
+    "as_of",
+    "snapshot_id",
+    "expected_status",
+    "required_facts",
+    "expected_items",
+    "gold_evidence",
+    "forbidden_claims",
+    "review_status"
+  ]
+}

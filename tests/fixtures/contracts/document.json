@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.1",
+  "document_id": "00000000-0000-4000-8000-000000000001",
+  "revision_id": "00000000-0000-4000-8000-000000000002",
+  "source_id": "synthetic",
+  "external_id": "fixture-1",
+  "canonical_url": "https://example.invalid/notice/fixture-1",
+  "board": "일반공지",
+  "category": "competition",
+  "title": "합성 공모전 A (실제 공지 아님)",
+  "body": "합성 공모전 A 신청기간: 2026-12-08 ~ 2026-12-20. 대상: 학부 재학생 및 휴학생. 대상 상금 50만원. 제출서류: 신청서, 기획서.",
+  "published_at": "2026-12-07T15:00:00Z",
+  "source_updated_at": null,
+  "fetched_at": "2026-12-08T06:00:00Z",
+  "content_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "parser_version": "fixture-v1",
+  "coverage": "complete",
+  "periods": [
+    {
+      "kind": "application",
+      "audience": null,
+      "start_at": "2026-12-07T15:00:00Z",
+      "end_exclusive_at": "2026-12-20T15:00:00Z",
+      "raw_text": "합성 공모전 A 신청기간: 2026-12-08 ~ 2026-12-20.",
+      "locator": {
+        "kind": "body",
+        "section": "신청기간",
+        "page": null,
+        "attachment_url": null
+      },
+      "extraction_status": "verified"
+    }
+  ],
+  "eligibility": [
+    {
+      "effect": "include",
+      "group": "undergraduate",
+      "value": null,
+      "raw_text": "대상: 학부 재학생 및 휴학생.",
+      "locator": {
+        "kind": "body",
+        "section": "대상",
+        "page": null,
+        "attachment_url": null
+      },
+      "extraction_status": "verified"
+    },
+    {
+      "effect": "include",
+      "group": "leave_of_absence",
+      "value": null,
+      "raw_text": "대상: 학부 재학생 및 휴학생.",
+      "locator": {
+        "kind": "body",
+        "section": "대상",
+        "page": null,
+        "attachment_url": null
+      },
+      "extraction_status": "verified"
+    }
+  ],
+  "facts": [
+    {
+      "key": "prize_krw",
+      "value": 500000,
+      "raw_text": "대상 상금 50만원.",
+      "locator": {
+        "kind": "body",
+        "section": "시상",
+        "page": null,
+        "attachment_url": null
+      },
+      "extraction_status": "verified"
+    },
+    {
+      "key": "required_documents",
+      "value": [
+        "신청서",
+        "기획서"
+      ],
+      "raw_text": "제출서류: 신청서, 기획서.",
+      "locator": {
+        "kind": "body",
+        "section": "제출서류",
+        "page": null,
+        "attachment_url": null
+      },
+      "extraction_status": "verified"
+    }
+  ],
+  "relations": [],
+  "attachments": []
+}
